@@ -10,12 +10,24 @@
   "designs": 50,
   "seedStart": 201,
   "coverSeed": 17,
-  "backSeeds": [203, 219, 236],
+  "backSeeds": [
+    203,
+    219,
+    236
+  ],
   "colors": {
     "bgA": "#ffe3cf",
     "bgB": "#ffd3e2",
     "accent": "#c2410c",
-    "fills": ["#9fdccf", "#ffb38a", "#f7a8c4", "#ffe08a", "#a8d4ff", "#c9b8f5", "#b8e8a8"]
+    "fills": [
+      "#9fdccf",
+      "#ffb38a",
+      "#f7a8c4",
+      "#ffe08a",
+      "#a8d4ff",
+      "#c9b8f5",
+      "#b8e8a8"
+    ]
   },
   "backHeadline": "More calm, one shape at a time",
   "backText": [
@@ -27,5 +39,38 @@
     "Thick, bold lines and large spaces",
     "One design per page, blank backs to stop bleed-through",
     "Big 8.5 x 11 inch pages"
+  ],
+  "coverStyle": "split",
+  "stickerTop": "50",
+  "stickerBottom": "NEW DESIGNS",
+  "decorSeeds": [
+    {
+      "seed": 241,
+      "x": 15.7,
+      "y": 8.7,
+      "size": 3.2,
+      "rot": 10
+    },
+    {
+      "seed": 229,
+      "x": 16.3,
+      "y": -1.0,
+      "size": 2.6,
+      "rot": -15
+    },
+    {
+      "seed": 212,
+      "x": 8.95,
+      "y": 9.7,
+      "size": 2.0,
+      "rot": 20
+    },
+    {
+      "seed": 247,
+      "x": -1.0,
+      "y": 8.4,
+      "size": 3.8,
+      "rot": 5
+    }
   ]
 }

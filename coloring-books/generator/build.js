@@ -92,6 +92,7 @@ function coverHtml(pageCount) {
   const height = 11 + bleed * 2;
   const frontLeft = bleed + 8.5 + spine;
   const c = book.colors;
+  const split = book.coverStyle === "split";
   const thumbs = book.backSeeds
     .map((s) => `<div style="background:#fff;border-radius:50%;padding:0.12in;width:1.6in;height:1.6in;box-shadow:0 2px 8px rgba(0,0,0,.15)">${mandalaSvg(s, { stroke: 3 })}</div>`)
     .join("");
@@ -108,6 +109,16 @@ function coverHtml(pageCount) {
     .vol { font-family: "Inter Display"; font-weight: 900; font-size: 26pt; color: ${c.accent}; margin: 0 0 0.1in; letter-spacing: 0.06em; text-transform: uppercase; }
     .sub { font-size: 17pt; font-weight: 600; color: #2b2b45; margin: 0; max-width: 6.6in; }
     .art { width: 6.3in; height: 6.3in; margin-top: 0.25in; background: #fff; border-radius: 50%; padding: 0.15in; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+    .decor { position: absolute; opacity: 0.45; }
+    .front { overflow: visible; }
+    .art.split { position: relative; overflow: hidden; }
+    .art.split .layer { position: absolute; inset: 0.15in; }
+    .art.split .lines { background: #fff; clip-path: inset(0 0 0 50%); }
+    .art.split .divider { position: absolute; top: 0.4in; bottom: 0.4in; left: calc(50% - 0.02in); border-left: 0.04in dashed ${c.accent}; opacity: 0.8; }
+    .sticker { position: absolute; right: 0.75in; top: 3.95in; width: 1.55in; height: 1.55in; border-radius: 50%; background: ${c.accent}; color: #fff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(12deg); box-shadow: 0 4px 14px rgba(0,0,0,.25); border: 0.06in solid #fff; }
+    .sticker b { font-family: "Inter Display"; font-weight: 900; font-size: 40pt; line-height: 1; }
+    .sticker span { font-weight: 800; font-size: 10.5pt; letter-spacing: 0.05em; text-align: center; line-height: 1.15; margin-top: 0.03in; max-width: 1.2in; }
     .author { margin-top: auto; font-weight: 700; font-size: 14pt; color: #1b1b2f; }
   </style></head><body>
     <div class="panel back">
@@ -116,11 +127,13 @@ function coverHtml(pageCount) {
       <ul style="font-size:13.5pt;line-height:1.7;padding-left:0.25in;margin:0.1in 0 0.3in">${book.backBullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
       <div style="display:flex;gap:0.3in">${thumbs}</div>
     </div>
+    ${split ? (book.decorSeeds || []).map((d) => `<div class="decor" style="left:${d.x}in;top:${d.y}in;width:${d.size}in;height:${d.size}in;transform:rotate(${d.rot || 0}deg)">${mandalaSvg(d.seed, { stroke: 2, colors: c.fills })}</div>`).join("") : ""}
     <div class="panel front">
       <div class="badge">${esc(book.badge)}</div>
       <h1>${esc(book.title)}</h1>${book.volumeLabel ? `<div class="vol">${esc(book.volumeLabel)}</div>` : ""}
       <p class="sub">${esc(book.coverSubtitle)}</p>
-      <div class="art">${mandalaSvg(book.coverSeed, { stroke: 2.4, colors: c.fills })}</div>
+      ${split ? `<div class="art split"><div class="layer">${mandalaSvg(book.coverSeed, { stroke: 2.4, colors: c.fills })}</div><div class="layer lines">${mandalaSvg(book.coverSeed, { stroke: 2.4 })}</div><div class="divider"></div></div>
+      <div class="sticker"><b>${esc(book.stickerTop || "50")}</b><span>${esc(book.stickerBottom || "NEW DESIGNS")}</span></div>` : `<div class="art">${mandalaSvg(book.coverSeed, { stroke: 2.4, colors: c.fills })}</div>`}
       <div class="author">${esc(book.author)}</div>
     </div>
   </body></html>`;
