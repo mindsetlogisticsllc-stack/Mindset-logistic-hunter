@@ -28,7 +28,7 @@ Bold & Easy Mandalas
 
 **Subtitle:**
 ```
-50 Simple, Large-Print Designs for Relaxation and Stress Relief: A Coloring Book for Adults, Seniors and Beginners
+50 Simple, Big & Bold Designs for Relaxation and Stress Relief: A Coloring Book for Adults, Seniors and Beginners
 ```
 
 **Series:** leave empty for now
@@ -60,6 +60,8 @@ Makes a thoughtful gift for parents, grandparents and friends.
 
 **Primary marketplace:** Amazon.com
 
+**Low-content book / Large-print book:** leave both unchecked
+
 **Categories** (tap "Choose categories", pick up to 3):
 1. Crafts, Hobbies & Home → Coloring Books for Grown-Ups → **Mandala**
 2. Crafts, Hobbies & Home → Coloring Books for Grown-Ups → **Pattern**
@@ -70,7 +72,7 @@ Makes a thoughtful gift for parents, grandparents and friends.
 bold and easy coloring book for adults
 ```
 ```
-large print coloring book for seniors
+big easy coloring book for seniors
 ```
 ```
 mandala coloring book stress relief

@@ -1,7 +1,7 @@
 {
   "title": "Bold & Easy Mandalas",
   "subtitle": "50 Simple, Large Designs for Relaxation and Stress Relief",
-  "coverSubtitle": "50 Simple, Large-Print Designs for Adults & Seniors",
+  "coverSubtitle": "50 Simple, Big & Bold Designs for Adults & Seniors",
   "badge": "STRESS RELIEF COLORING BOOK",
   "author": "Mindset Studio",
   "publisher": "Mindset Logistics LLC",
@@ -9,12 +9,24 @@
   "designs": 50,
   "seedStart": 101,
   "coverSeed": 7,
-  "backSeeds": [102, 115, 128],
+  "backSeeds": [
+    102,
+    115,
+    128
+  ],
   "colors": {
     "bgA": "#cdeee6",
     "bgB": "#e4dcff",
     "accent": "#6c4fd6",
-    "fills": ["#f7b2c4", "#ffd88a", "#9fdccf", "#b9a8f5", "#ffc4a3", "#a8d4ff", "#fff1a8"]
+    "fills": [
+      "#f7b2c4",
+      "#ffd88a",
+      "#9fdccf",
+      "#b9a8f5",
+      "#ffc4a3",
+      "#a8d4ff",
+      "#fff1a8"
+    ]
   },
   "backHeadline": "Relax, one bold shape at a time",
   "backText": [
