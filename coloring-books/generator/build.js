@@ -23,6 +23,15 @@ const seeds = Array.from({ length: book.designs }, (_, i) => book.seedStart + i)
 // Every design must be different.
 const unique = new Set(seeds.map((s) => mandalaSvg(s)));
 if (unique.size !== seeds.length) throw new Error("Two designs came out the same; change seedStart.");
+// No design may repeat one from another volume in this folder.
+for (const dir of fs.readdirSync(path.join(__dirname, ".."))) {
+  const other = path.join(__dirname, "..", dir, "book.json");
+  if (!fs.existsSync(other) || path.resolve(other) === path.resolve(process.argv[2])) continue;
+  const o = JSON.parse(fs.readFileSync(other, "utf8"));
+  for (let i = 0; i < o.designs; i++) {
+    if (unique.has(mandalaSvg(o.seedStart + i))) throw new Error(`A design repeats one in ${dir}; change seedStart.`);
+  }
+}
 
 const BASE_CSS = `
   @page { size: 8.5in 11in; margin: 0; }
@@ -43,9 +52,9 @@ function blank() {
 function interiorHtml() {
   const pages = [];
   pages.push(`<div class="page"><div style="width:3.2in;margin-bottom:0.4in">${mandalaSvg(book.coverSeed, { stroke: 2.6 })}</div>
-    <h1>${esc(book.title)}</h1><h2>${esc(book.subtitle)}</h2><p style="margin-top:0.5in;font-size:13pt;font-weight:600">${esc(book.author)}</p></div>`);
+    <h1>${esc(book.title)}</h1>${book.volumeLabel ? `<h2 style="font-weight:800;color:#111">${esc(book.volumeLabel)}</h2>` : ""}<h2>${esc(book.subtitle)}</h2><p style="margin-top:0.5in;font-size:13pt;font-weight:600">${esc(book.author)}</p></div>`);
   pages.push(`<div class="page" style="justify-content:flex-end"><div class="small" style="text-align:left;margin-bottom:0.5in">
-    <p><strong>${esc(book.title)}</strong></p>
+    <p><strong>${esc(book.title)}${book.volumeLabel ? ", " + esc(book.volumeLabel) : ""}</strong></p>
     <p>Copyright © ${book.year} ${esc(book.publisher)}. All rights reserved.</p>
     <p>No part of this book may be copied, reproduced, or shared in any form without written permission from the publisher, except for coloring it in and sharing pictures of your finished pages.</p>
     <p>All designs in this book are original.</p></div></div>`);
@@ -96,6 +105,7 @@ function coverHtml(pageCount) {
     .back { left: 0; width: ${bleed + 8.5}in; padding: ${bleed + 0.7}in 0.7in ${bleed + 0.7}in ${bleed + 0.7}in; color: #1b1b2f; }
     .badge { background: ${c.accent}; color: #fff; font-weight: 800; font-size: 15pt; padding: 0.08in 0.28in; border-radius: 0.3in; letter-spacing: 0.04em; }
     h1 { font-family: "Inter Display"; font-weight: 900; font-size: 60pt; line-height: 0.98; margin: 0.18in 0 0.12in; color: #1b1b2f; }
+    .vol { font-family: "Inter Display"; font-weight: 900; font-size: 26pt; color: ${c.accent}; margin: 0 0 0.1in; letter-spacing: 0.06em; text-transform: uppercase; }
     .sub { font-size: 17pt; font-weight: 600; color: #2b2b45; margin: 0; max-width: 6.6in; }
     .art { width: 6.3in; height: 6.3in; margin-top: 0.25in; background: #fff; border-radius: 50%; padding: 0.15in; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
     .author { margin-top: auto; font-weight: 700; font-size: 14pt; color: #1b1b2f; }
@@ -108,7 +118,7 @@ function coverHtml(pageCount) {
     </div>
     <div class="panel front">
       <div class="badge">${esc(book.badge)}</div>
-      <h1>${esc(book.title)}</h1>
+      <h1>${esc(book.title)}</h1>${book.volumeLabel ? `<div class="vol">${esc(book.volumeLabel)}</div>` : ""}
       <p class="sub">${esc(book.coverSubtitle)}</p>
       <div class="art">${mandalaSvg(book.coverSeed, { stroke: 2.4, colors: c.fills })}</div>
       <div class="author">${esc(book.author)}</div>

@@ -1,0 +1,31 @@
+{
+  "title": "Bold & Easy Mandalas",
+  "volumeLabel": "Volume 2",
+  "subtitle": "50 More Simple, Large Designs for Relaxation and Stress Relief",
+  "coverSubtitle": "50 More Simple, Big & Bold Designs for Adults & Seniors",
+  "badge": "STRESS RELIEF COLORING BOOK",
+  "author": "Mindset Studio",
+  "publisher": "Mindset Logistics LLC",
+  "year": 2026,
+  "designs": 50,
+  "seedStart": 201,
+  "coverSeed": 17,
+  "backSeeds": [203, 219, 236],
+  "colors": {
+    "bgA": "#ffe3cf",
+    "bgB": "#ffd3e2",
+    "accent": "#c2410c",
+    "fills": ["#9fdccf", "#ffb38a", "#f7a8c4", "#ffe08a", "#a8d4ff", "#c9b8f5", "#b8e8a8"]
+  },
+  "backHeadline": "More calm, one shape at a time",
+  "backText": [
+    "Fifty brand-new mandalas in the same easy style readers love: thick lines and big, open shapes, with no squinting and no tiny spaces. Enjoy every page with pencils, markers or gel pens.",
+    "Perfect for beginners, seniors, anyone with tired eyes, and everyone who wants a few quiet minutes at the end of the day."
+  ],
+  "backBullets": [
+    "50 new original mandala designs, none repeated from Volume 1",
+    "Thick, bold lines and large spaces",
+    "One design per page, blank backs to stop bleed-through",
+    "Big 8.5 x 11 inch pages"
+  ]
+}
