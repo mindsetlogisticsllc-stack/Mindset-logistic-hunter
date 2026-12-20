@@ -1,0 +1,26 @@
+{
+  "title": "Bold & Easy Cozy Friends",
+  "subtitle": "50 Cute, Simple Coloring Pages with Thick Lines",
+  "coverTitleA": "Bold & Easy",
+  "coverTitleB": "Cozy Friends",
+  "coverSubtitle": "50 Cute & Simple Scenes for Adults, Seniors & Kids",
+  "badge": "THICK LINES • BIG SPACES",
+  "author": "Mindset Studio",
+  "publisher": "Mindset Logistics LLC",
+  "year": 2026,
+  "titleScene": "s1",
+  "coverScene": "s1",
+  "backScenes": ["s3", "s6", "s5"],
+  "colors": { "bgA": "#fff4c9", "bgB": "#ffd6e3", "bgC": "#d9ecff", "accent": "#e8467c" },
+  "backHeadline": "Cozy days, cute friends",
+  "backText": [
+    "Spend calm, happy time with Mochi the cat, Biscuit the bear, Clover the bunny and their friends as they bake, garden, picnic, visit the beach and get cozy at home.",
+    "Every page has thick, bold lines and big, simple spaces, so coloring feels relaxing, never fiddly. Perfect for adults, seniors, beginners and kids."
+  ],
+  "backBullets": [
+    "50 original cute scenes with 7 lovable characters",
+    "Thick lines and large spaces, easy on the eyes",
+    "One scene per page, blank backs to stop bleed-through",
+    "Big 8.5 x 11 inch pages"
+  ]
+}
