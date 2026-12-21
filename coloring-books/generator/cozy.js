@@ -314,6 +314,7 @@ function sceneList() {
 
 function drawScene(sc) {
   let s = BACKDROPS[sc.backdrop].draw();
+  if (sc.custom) return s + sc.custom();
   if (sc.friends) {
     s += at(70, 300, 0.7, PROPS.balloon("red")) + at(530, 300, 0.7, PROPS.balloon("lilac"));
     s += at(105, 520, 0.62, character("cat")) + at(250, 505, 0.62, character("bear") + ACCESSORIES.partyHat()) + at(395, 505, 0.62, character("bunny")) + at(525, 520, 0.62, character("chick"));
@@ -322,7 +323,7 @@ function drawScene(sc) {
   }
   s += at(112, 575, 0.85, PROPS[sc.left]());
   s += at(490, 575, 0.85, PROPS[sc.right]());
-  s += at(300, 575, 1.12, character(sc.character, { sleepy: sc.sleepy }) + (sc.acc ? ACCESSORIES[sc.acc]() : ""));
+  s += at(300, 575, 1.12, character(sc.character, { sleepy: sc.sleepy }) + (sc.acc ? ACCESSORIES[sc.acc](sc.character) : ""));
   return s;
 }
 
@@ -353,4 +354,7 @@ function sceneSvg(sc, { colored = false } = {}) {
   return `<svg class="${colored ? "col" : "ln"}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${W}">${styleBlock(colored)}<defs>${clip}</defs><g clip-path="url(#f${sc.id}${colored ? "c" : ""})">${drawScene(sc)}</g><rect class="frame" x="6" y="6" width="588" height="588" rx="36"/></svg>`;
 }
 
-module.exports = { sceneSvg, sceneList, characterSvg, PALETTE, CHARACTERS };
+// Theme packs (e.g. cozy-valentine.js) add their own props, accessories and backdrops through these.
+const parts = { p, circ, ell, rect, line, dot, tube, at, face, sparkle, heart, flower, cloud, character };
+
+module.exports = { sceneSvg, sceneList, characterSvg, PALETTE, CHARACTERS, CHAR_ORDER, PROPS, ACCESSORIES, BACKDROPS, parts };

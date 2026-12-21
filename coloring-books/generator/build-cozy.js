@@ -10,9 +10,9 @@
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
-const { sceneSvg, sceneList, characterSvg, CHARACTERS } = require("./cozy");
-
 const book = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+// "theme": "valentine" loads cozy-valentine.js; no theme = the everyday Cozy Friends scenes.
+const { sceneSvg, sceneList, characterSvg, CHARACTERS } = require(book.theme ? `./cozy-${book.theme}` : "./cozy");
 const outDir = process.argv[3];
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -66,7 +66,7 @@ function interiorHtml() {
     pages.push(blank());
   }
   pages.push(`<div class="page"><h2 style="font-size:30pt;font-weight:800;color:#111;margin-bottom:0.3in">Thank you!</h2>
-    <p class="small" style="font-size:14pt">We hope Mochi, Biscuit, Clover, Pip, Waffles, Sunny and Bao made you smile.<br><br>
+    <p class="small" style="font-size:14pt">${esc(book.thankYouLine || "We hope Mochi, Biscuit, Clover, Pip, Waffles, Sunny and Bao made you smile.")}<br><br>
     If you enjoyed this book, please leave a quick review on Amazon. It helps our small business more than you know.</p></div>`);
   if (pages.length % 2) pages.push(blank());
   return { html: `<!doctype html><html><head><meta charset="utf-8"><style>${BASE_CSS}</style></head><body>${pages.join("")}</body></html>`, count: pages.length };
@@ -114,7 +114,7 @@ function coverHtml(pageCount) {
       <h1>${esc(book.coverTitleA)}<br><span>${esc(book.coverTitleB)}</span></h1>
       <p class="sub">${esc(book.coverSubtitle)}</p>
       <div class="hero">${sceneSvg(byId[book.coverScene], { colored: true })}</div>
-      <div class="sticker"><b>50</b><span>CUTE<br>SCENES</span></div>
+      <div class="sticker"><b>50</b><span>${book.stickerLines ? book.stickerLines.map(esc).join("<br>") : "CUTE<br>SCENES"}</span></div>
       <div class="author">${esc(book.author)}</div>
     </div>
   </body></html>`;

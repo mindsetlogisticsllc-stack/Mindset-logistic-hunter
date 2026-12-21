@@ -1,0 +1,29 @@
+{
+  "theme": "valentine",
+  "title": "Bold & Easy Cozy Valentines",
+  "subtitle": "50 Sweet & Simple Coloring Pages with Thick Lines",
+  "coverTitleA": "Bold & Easy",
+  "coverTitleB": "Cozy Valentines",
+  "coverSubtitle": "50 Sweet & Simple Love Scenes for Adults, Seniors & Kids",
+  "badge": "THICK LINES • BIG SPACES",
+  "stickerLines": ["SWEET", "SCENES"],
+  "author": "Mindset Studio",
+  "publisher": "Mindset Logistics LLC",
+  "year": 2026,
+  "titleScene": "v1",
+  "coverScene": "v1",
+  "backScenes": ["v3", "v4", "v12"],
+  "colors": { "bgA": "#ffe6ee", "bgB": "#ffc7d8", "bgC": "#fff1dc", "accent": "#e0315f" },
+  "backHeadline": "Love is in the air!",
+  "backText": [
+    "Mochi the cat, Biscuit the bear, Clover the bunny and their friends are celebrating Valentine's Day! Bake heart cookies, write love notes, stroll through the rose garden, float away on heart balloons and make wishes under the stars.",
+    "Every page has thick, bold lines and big, simple spaces, so coloring feels relaxing, never fiddly. A sweet gift for anyone you love."
+  ],
+  "backBullets": [
+    "50 original Valentine's scenes with 7 lovable characters",
+    "Thick lines and large spaces, easy on the eyes",
+    "One scene per page, blank backs to stop bleed-through",
+    "Big 8.5 x 11 inch pages"
+  ],
+  "thankYouLine": "Happy Valentine's Day from Mochi, Biscuit, Clover, Pip, Waffles, Sunny and Bao! We hope this book filled your heart with joy."
+}
