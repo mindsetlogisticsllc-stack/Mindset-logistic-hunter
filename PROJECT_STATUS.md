@@ -125,3 +125,5 @@ Kept as its own $29/month entry product (owner's decision, 2026-10-03) alongside
 - Chosen because customers already search for it, startup is cheap and no special license is needed. **Texas documents only; the owner wants nothing to do with the FBI or federal documents.** Backflow testing was rejected (two-year experience rule).
 - Page: `docs/index.html` (published by GitHub Pages). Google listing text, messages, state rules and order steps: `apostille-service/LAUNCH_KIT.md`.
 - Name, prices and DFW pickup approved 2026-12-31. Next: put the page online, create the Google Business Profile, run the 30-day test (continue at 5+ paid orders).
+- **Live 2026-12-31:** https://mindsetlogisticsllc-stack.github.io/Mindset-logistic-hunter/ (GitHub Pages, branch `claude/dreamy-ramanujan-leit11`, folder `/docs`; keep that branch or the site goes down).
+- **Paused here. Next:** (1) owner sends a test request through the form and checks it arrives, (2) Google Business Profile at business.google.com/create, stopping at verification for help, (3) buy a short domain, (4) call the state about the five-year rule and check the name registration.
