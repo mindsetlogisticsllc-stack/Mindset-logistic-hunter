@@ -120,3 +120,8 @@ Kept as its own $29/month entry product (owner's decision, 2026-10-03) alongside
 2. Not tested yet: a real Alerts payment, and a real password reset email.
 3. Next roadmap feature: email when a saved bid gets a new deadline or amendment (intelibid `ROADMAP.md`).
 4. Older open items: Valentine book upload to KDP (retry after Dec 26), BidBrief Facebook Page and ads (`bidbrief-meta-ads/PLAN.md`).
+
+## New venture: apostille service (started 2026-12-31)
+- Chosen because customers already search for it, startup is cheap and no special license is needed. **Texas documents only; the owner wants nothing to do with the FBI or federal documents.** Backflow testing was rejected (two-year experience rule).
+- Page: `apostille-service/index.html`. Google listing text, messages, state rules and order steps: `apostille-service/LAUNCH_KIT.md`.
+- Next: owner confirms name, prices and pickup; then put the page online, create the Google Business Profile, run the 30-day test (continue at 5+ paid orders).
