@@ -109,3 +109,14 @@ Kept as its own $29/month entry product (owner's decision, 2026-10-03) alongside
 - **Compliance Tracker built** (HaulProof): free /compliance MCS-150 checker, /compliance/dashboard, reminder emails 30/7/1 days before.
 - **Next project agreed:** "Code Rescue" for absentee property owners in Dallas (BUSINESS_IDEA_CODE_RESCUE.md). First step: verify the Dallas code-violations data from the server.
 - Still to do: HaulProof's own domain (HAULPROOF_GO_LIVE.md). Resend key rotation for BidBrief. Owner's MCS-150 (Motus linking failed; call FMCSA at 1-800-832-5660).
+
+## ▶ RESUME HERE (paused 2026-12-31)
+**Done and live:**
+- BidBrief (intelibid#42-#46): billing/trial bug fixes, forgot password, bid scorecard, calmer blue look, `/alerts` page with "Start Alerts, $29/month" buttons and a corrected Professional feature list.
+- BidBrief Alerts (bidalert#1): forgot password and blue look.
+
+**Next, in order:**
+1. **Check the BidBrief Alerts Stripe webhook.** `/health` shows live key, price and webhook secret all set, but the secret's last 4 characters differ from the ones noted on 2026-10-10. Stripe (live mode) → Developers → Webhooks → the Alerts one (`/stripe/webhook`; HaulProof's address ends the same way): compare the last 4 with `/health` and look at recent deliveries (200 = good, 400 = wrong secret). If wrong, renewals and cancellations may not reach the app. Never paste the full secret in chat.
+2. Not tested yet: a real Alerts payment, and a real password reset email.
+3. Next roadmap feature: email when a saved bid gets a new deadline or amendment (intelibid `ROADMAP.md`).
+4. Older open items: Valentine book upload to KDP (retry after Dec 26), BidBrief Facebook Page and ads (`bidbrief-meta-ads/PLAN.md`).
