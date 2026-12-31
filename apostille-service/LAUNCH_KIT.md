@@ -1,7 +1,7 @@
 # Apostille service: launch kit
 
 Texas documents only. No FBI or other federal documents.
-Name ("Mindset Apostille") and prices are starting choices; change them before launch.
+Page: `docs/index.html` (in `docs/` so GitHub Pages can publish it). Name, prices and DFW pickup approved by the owner 2026-12-31.
 
 ## State rules (checked 2026-12-31 on sos.texas.gov)
 - $15 per document, not per page. Mail: check or money order, no credit cards.
